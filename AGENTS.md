@@ -26,6 +26,7 @@ working copy directly.
 | `Core.lua` | Theme (`W.THEME`, `W.Skin`), settings (`BisLootDB`), item tooltips, `/bl` slash command, minimap button, WBGT talent report |
 | `UI.lua` | The window: sidebar, Gear / Talents / Glyphs / Stats tabs |
 | `Guild.lua` | Guild list: who has BisLoot (addon prefix `BisLoot`), limited to the ranks in `G.ALLOWED_RANKS` |
+| `VersionCheck.lua` | Update notice: hears other copies' versions (guild, raid, party), shows the Update button, the chat [Update] link and the download popup (`/bl testupdate` to try it) |
 | `Media/*.blp` | Class background pictures (`/bl bg`); loaded by path, not listed in the `.toc` |
 | `.github/workflows/release.yml` | Builds the installable zip and publishes a release of this repo on push to `main` |
 | `.github/CODEOWNERS` | Auto-requests a review from `@KostasSot` on every PR |

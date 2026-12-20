@@ -139,7 +139,10 @@ do
             if prefix ~= PREFIX or channel ~= "GUILD" or type(msg) ~= "string" then return end
             local kind, version = msg:match("^(%a):(.*)$")
             if not kind then return end
-            if sender ~= UnitName("player") then record(sender, version) end
+            if sender ~= UnitName("player") then
+                record(sender, version)
+                if W.Update then W.Update.Heard(sender, version) end   -- newer BisLoot out? (VersionCheck.lua)
+            end
             if kind == "Q" and sender ~= UnitName("player") then G:ScheduleAnswer() end
         elseif event == "GUILD_ROSTER_UPDATE" then
             if G.frame and G.frame:IsShown() then G:Refresh() end

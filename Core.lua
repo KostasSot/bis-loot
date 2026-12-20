@@ -282,22 +282,17 @@ SLASH_WARMANEBISGEAR1 = "/bl"   -- BisLoot: /bl instead of /bis and /wbis
 SlashCmdList.WARMANEBISGEAR = function(msg)
     msg = (msg or ""):gsub("^%s+", ""):gsub("%s+$", "")
     local lower = msg:lower()
-    if lower == "tooltip" then
-        W.db.tooltip = not W.db.tooltip
-        print("|cff6bc7ffBisLoot:|r item tooltip lines " .. (W.db.tooltip and "on" or "off"))
-        return
-    elseif lower == "minimap" then
+    if lower == "minimap" then
         W.db.hideMinimap = not W.db.hideMinimap
         if W.minimapButton then if W.db.hideMinimap then W.minimapButton:Hide() else W.minimapButton:Show() end end
         return
     elseif lower == "update" or lower == "version" then
-        local newer = W:NewerVersion()
-        if newer then
-            print("|cffffb000BisLoot:|r you are on " .. W.ADDON_VERSION .. ", " .. newer .. " is out.")
-        else
-            print("|cff6bc7ffBisLoot:|r version " .. W.ADDON_VERSION .. " (BiS data " .. (WarmaneBiSGear_Data.updated or "?") .. ")")
-        end
-        print("|cff6bc7ffBisLoot:|r " .. W.UPDATE_URL)
+        -- BisLoot: your version, and the update popup with the releases link (VersionCheck.lua)
+        print("|cff6bc7ffBisLoot:|r version " .. W.ADDON_VERSION .. " (BiS data " .. (WarmaneBiSGear_Data.updated or "?") .. ")")
+        if W.Update then W.Update.ShowPopup() end
+        return
+    elseif lower == "testupdate" then
+        if W.Update then W.Update.Simulate() end
         return
     elseif lower == "bg" or lower == "background" then
         W.db.bg = not W.db.bg   -- BisLoot: off by default
@@ -313,7 +308,7 @@ SlashCmdList.WARMANEBISGEAR = function(msg)
         if W.Guild then W.Guild:Toggle() end
         return
     elseif lower == "help" then
-        print("|cff6bc7ffBisLoot:|r /bl opens the window. /bl stats opens your hit / expertise caps and the stats to aim for. /bl <class> jumps to a class. /bl tooltip toggles the BiS line on item tooltips. /bl bg toggles the class background. /bl minimap toggles the minimap button. /bl guild (or /blguild) shows who in your guild has BisLoot.")
+        print("|cff6bc7ffBisLoot:|r /bl opens the window. /bl stats opens your hit / expertise caps and the stats to aim for. /bl <class> jumps to a class. /bl bg toggles the class background. /bl minimap toggles the minimap button. /bl guild (or /blguild) shows who in your guild has BisLoot. /bl version shows your version and how to update (/bl testupdate pretends a new one is out).")
         return
     end
     if not W:Intact() then W:Refuse() return end
@@ -375,9 +370,10 @@ local function isNewer(a, b)
 end
 W._isNewer = isNewer
 
+-- BisLoot: a newer BisLoot heard from the guild or group (VersionCheck.lua), or nil
 function W:NewerVersion()
-    local seen = self.db and self.db.seenVersion
-    if seen and isNewer(seen, self.VERSION) then return seen end
+    local latest = self.Update and self.Update.latest
+    if latest and isNewer(latest, self.ADDON_VERSION) then return latest end
     return nil
 end
 
@@ -485,11 +481,9 @@ ev:SetScript("OnEvent", function(self, event, name)
         if type(old) == "table" then for k, v in pairs(old) do BisLootDB[k] = v end end
     end
     W.db = BisLootDB
-    if W.db.tooltip == nil then W.db.tooltip = true end
-    -- a version we heard about before; drop it once this copy has caught up
-    if W.db.seenVersion and not W._isNewer(W.db.seenVersion, W.VERSION) then W.db.seenVersion = nil end
+    W.db.tooltip, W.db.seenVersion = nil, nil   -- old settings: the item tooltip lines and Warmane BiS Gear's version nag are gone
     W:BuildIndex()
-    W:HookTooltips()
+    -- BisLoot: no "Warmane BiS: ..." / "Source: ..." lines on item tooltips (W:HookTooltips is not called)
     -- BisLoot: its own minimap button (/bl minimap hides it)
     makeMinimapButton()
     self:UnregisterEvent("ADDON_LOADED")

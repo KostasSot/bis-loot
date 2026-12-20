@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: |cff6bc7ffBisLoot|r
 ## Notes: Best in slot gear, talents, glyphs and stats for every class and spec (Warmane BiS Gear 1.9.1). /bl to open, /blguild for the guild list.
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: BisLootDB
 
 Talents.lua
@@ -9,3 +9,4 @@ BiS.lua
 Core.lua
 UI.lua
 Guild.lua
+VersionCheck.lua

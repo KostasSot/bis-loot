@@ -891,36 +891,28 @@ function W:CreateUI()
 
     -- Out of date: a line under the tabs. Clicking it hands over the link in a
     -- box to copy, because the game cannot open a link itself.
+    -- BisLoot: the Update button, under the tabs. Shown once a newer BisLoot has been seen in the
+    -- guild or group (VersionCheck.lua); a click opens the popup with the releases link to copy.
     local upd = CreateFrame("Button", nil, f)
-    upd:SetHeight(18)
-    upd:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -48)
+    upd:SetHeight(22)
+    upd:SetPoint("TOPRIGHT", f, "TOPRIGHT", -10, -48)
+    W.Skin(upd, { 1, 0.72, 0.2, 0.12 }, { 1, 0.72, 0.2, 0.7 })
     upd.text = font(upd, 12)
-    upd.text:SetPoint("RIGHT", upd, "RIGHT", 0, 0)
-    upd.text:SetTextColor(1, 0.7, 0)
+    upd.text:SetPoint("CENTER", upd, "CENTER", 0, 0)
+    upd.text:SetTextColor(1, 0.8, 0.3)
     upd:Hide()
-    local ubox = CreateFrame("EditBox", nil, upd)
-    ubox:SetAutoFocus(false); ubox:SetFontObject(ChatFontNormal)
-    ubox:SetWidth(340); ubox:SetHeight(20)
-    ubox:SetPoint("TOPRIGHT", upd, "BOTTOMRIGHT", 0, -2)
-    ubox:SetBackdrop(BACKDROP); ubox:SetBackdropColor(0, 0, 0, 0.95)
-    ubox:SetTextInsets(6, 6, 0, 0)
-    ubox:Hide()
-    ubox:SetScript("OnEscapePressed", function(s) s:ClearFocus(); s:Hide() end)
-    ubox:SetScript("OnEditFocusLost", function(s) s:Hide() end)
-    ubox:SetScript("OnTextChanged", function(s)
-        if s:GetText() ~= W.UPDATE_URL then s:SetText(W.UPDATE_URL); s:HighlightText() end
-    end)
-    upd:SetScript("OnClick", function()
-        ubox:SetText(W.UPDATE_URL); ubox:Show(); ubox:SetFocus(); ubox:HighlightText()
-    end)
+    upd:SetScript("OnClick", function() if W.Update then W.Update.ShowPopup() end end)
     upd:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-        GameTooltip:AddLine("A newer version is out", 1, 0.7, 0)
-        GameTooltip:AddLine(W.UPDATE_URL, 1, 1, 1)
-        GameTooltip:AddLine("Click to copy the link, then Ctrl+C.", 0.6, 0.6, 0.6)
+        self:SetBackdropBorderColor(1, 0.72, 0.2, 1)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+        GameTooltip:AddLine("A newer BisLoot is out", 1, 0.8, 0.3)
+        GameTooltip:AddLine(("You have %s. Click for the download link."):format(W.ADDON_VERSION), 1, 1, 1, true)
         GameTooltip:Show()
     end)
-    upd:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    upd:SetScript("OnLeave", function(self)
+        self:SetBackdropBorderColor(1, 0.72, 0.2, 0.7)
+        GameTooltip:Hide()
+    end)
     f.update = upd
 
     -- the views, top right, left of the close button
@@ -1052,14 +1044,14 @@ function W:ShowTab(i)
 end
 
 -- Shown only once a newer version has actually been heard of, from someone in
--- your raid or party, or from one stored at a previous login.
+-- your guild, raid or party, or from one stored at a previous login.
 function W:ShowUpdateNotice()
     local f = self.frame
     if not f or not f.update then return end
     local newer = self:NewerVersion()
     if not newer then f.update:Hide(); return end
-    f.update.text:SetText("Update: " .. newer .. " is out")
-    f.update:SetWidth(f.update.text:GetStringWidth() + 8)
+    f.update.text:SetText("UPDATE  " .. newer)
+    f.update:SetWidth(f.update.text:GetStringWidth() + 24)
     f.update:Show()
 end
 
