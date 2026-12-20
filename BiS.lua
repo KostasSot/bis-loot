@@ -10,8 +10,8 @@ WarmaneBiSGear_Data = {
     WARRIOR = {
       { key = "fury", name = "Fury", tree = 2, talents = { "3020230023300000000000000000000", "305033100504310053120500351", "000000000000000000000000000" },
         glyphs = {
-          major = { { 43423, "Glyph of Rending" }, { 43414, "Glyph of Cleaving" }, { 43432, "Glyph of Whirlwind" } },
-          minor = { { 43395, "Glyph of Battle" }, { 49084, "Glyph of Command" }, { 43396, "Glyph of Bloodrage" } },
+          major = { { 43418, "Glyph of Heroic Strike" }, { 43414, "Glyph of Cleaving" }, { 43432, "Glyph of Whirlwind" } },
+          minor = { { 43397, "Glyph of Charge" }, { 49084, "Glyph of Command" }, { 43396, "Glyph of Bloodrage" } },
         },
         gear = {
           Head = { 51227, "Sanctified Ymirjar Lord's Helmet", "+50 Attack Power and +20 Critical Strike Rating", 4, "Tier 10: heroic Protector's Mark", "Tier 10 heroic: upgrade the Sanctified piece with a heroic Protector's Mark of Sanctification, which drops from Deathbringer Saurfang, Professor Putricide, Blood-Queen Lana'thel, Sindragosa, The Lich King on 25 Heroic.", 3817, { { 41398, "Relentless Earthsiege Diamond" }, { 40117, "Fractured Cardinal Ruby" } }, { 44149, "Arcanum of Torment" } },

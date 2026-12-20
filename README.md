@@ -10,7 +10,6 @@ Best in slot gear, talents, glyphs and stats for every class and spec in
 - **Glyphs** - the major and minor glyphs for the build.
 - **Stats** - your hit, expertise, defense and armor penetration caps, worked out from your talents
   and race, next to what the BiS set reaches and what your character has now.
-- **Item tooltips** - a "BiS for" line on any item that is in a BiS list.
 - **Guild list** - who in the guild has BisLoot installed (Kindred, Jedi and Thor ranks).
 
 ## Install
@@ -23,6 +22,12 @@ Download the addon from the releases page:
 3. Extract it into `World of Warcraft 3.3.5a\Interface\AddOns` (replace existing files)
 4. Start WoW and type `/bl`
 
+## Updates
+
+BisLoot tells you when a newer version is out: it hears the version of every guildmate and
+group member who runs BisLoot. You get a chat message with an **[Update]** link, and an
+**Update** button appears in the window. Both open the download link, ready to copy.
+
 ## Commands
 
 | Command | What it does |
@@ -30,11 +35,10 @@ Download the addon from the releases page:
 | `/bl` | open the window |
 | `/bl <class>` | jump to a class, e.g. `/bl mage` |
 | `/bl stats` | open the Stats tab |
-| `/bl tooltip` | turn the BiS line on item tooltips on or off |
 | `/bl bg` | turn the class background picture on or off |
 | `/bl minimap` | show or hide the minimap button |
 | `/bl guild`, `/blguild` | who in the guild has BisLoot |
-| `/bl version` | your BisLoot version |
+| `/bl version` | your BisLoot version and how to update |
 | `/bl help` | list the commands |
 
 ## Development
